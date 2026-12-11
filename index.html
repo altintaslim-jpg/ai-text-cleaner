@@ -3,31 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Text & Markdown Cleaner - Free Online Tool</title>
-    <meta name="description" content="Instantly remove markdown formatting, asterisks, extra spaces, and hidden AI characters from ChatGPT and Claude text.">
+    <title>AI Text & Markdown Cleaner - Free Online Formatting Remover</title>
+    <meta name="description" content="Free online tool to clean ChatGPT, Claude, and Gemini text. Remove bold asterisks (**), markdown headers (#), extra spaces, and hidden AI characters in one click.">
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f6f8; color: #1a202c; margin: 0; padding: 20px; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f6f8; color: #1a202c; margin: 0; padding: 20px; line-height: 1.6; }
         .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
         h1 { font-size: 24px; margin-bottom: 8px; color: #2d3748; }
-        p { color: #718096; font-size: 14px; margin-bottom: 20px; }
+        h2 { font-size: 18px; color: #2d3748; margin-top: 25px; }
+        p { color: #4a5568; font-size: 14px; margin-bottom: 15px; }
         textarea { width: 100%; height: 220px; padding: 15px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 15px; box-sizing: border-box; resize: vertical; }
         textarea:focus { outline: none; border-color: #3182ce; }
         .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 15px 0; }
         button { padding: 12px 18px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; transition: 0.2s; }
         .btn-primary { background: #3182ce; color: white; }
-        .btn-primary:hover { background: #2b6cb0; }
         .btn-secondary { background: #edf2f7; color: #2d3748; }
+        .btn-clear { background: #fed7d7; color: #9b2c2c; }
         .btn-copy { background: #38a169; color: white; margin-left: auto; }
         .ad-space { background: #f7fafc; border: 1px dashed #cbd5e0; padding: 20px; text-align: center; color: #a0aec0; margin: 20px 0; border-radius: 8px; font-size: 13px; }
         .stats { font-size: 13px; color: #718096; margin-top: 10px; }
+        .info-section { border-top: 1px solid #e2e8f0; margin-top: 30px; padding-top: 15px; }
+        footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; font-size: 13px; color: #718096; text-align: center; }
+        footer a { color: #3182ce; text-decoration: none; margin: 0 10px; cursor: pointer; }
+        .modal { display: none; background: #f8fafc; border: 1px solid #cbd5e0; padding: 20px; border-radius: 8px; margin-top: 15px; text-align: left; font-size: 13px; }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>AI Text & Markdown Cleaner</h1>
-        <p>Clean ChatGPT, Claude & Gemini text. Remove bold asterisks (**), headers (#), and extra spaces in one click.</p>
+        <p>Instantly clean text copied from ChatGPT, Claude, or Gemini. Remove bold asterisks (**), markdown headers (#), backticks, and extra spaces in one click.</p>
         
-        <div class="ad-space">Advertisement Space (Google AdSense Banner)</div>
+        <div class="ad-space" id="ad-top">Advertisement Space</div>
 
         <textarea id="textInput" placeholder="Paste your AI-generated text here..."></textarea>
         
@@ -35,18 +40,45 @@
             <button class="btn-primary" onclick="cleanAll()">✨ Clean Everything</button>
             <button class="btn-secondary" onclick="removeMarkdown()">Remove ** & #</button>
             <button class="btn-secondary" onclick="fixSpaces()">Fix Extra Spaces</button>
+            <button class="btn-clear" onclick="clearText()">🗑️ Clear</button>
             <button class="btn-copy" onclick="copyText()" id="copyBtn">📋 Copy Result</button>
         </div>
 
         <div class="stats" id="stats">Characters: 0 | Words: 0</div>
 
-        <div class="ad-space">Advertisement Space (Google AdSense Bottom)</div>
+        <div class="ad-space" id="ad-bottom">Advertisement Space</div>
+
+        <div class="info-section">
+            <h2>Why Use an AI Text & Markdown Cleaner?</h2>
+            <p>When you copy responses from AI tools like ChatGPT, Claude, or Gemini, they often contain raw Markdown syntax such as double asterisks (**bold**), hashtags (###), and irregular line breaks. Pasting these directly into emails, Word documents, or social media posts creates messy formatting.</p>
+            <h2>How It Works (100% Private)</h2>
+            <p>Simply paste your text into the box above and click <strong>Clean Everything</strong>. All text processing happens locally inside your web browser—your text is never uploaded or saved to any server.</p>
+        </div>
+
+        <footer>
+            <a onclick="toggleLegal('privacy')">Privacy Policy</a> | 
+            <a onclick="toggleLegal('terms')">Terms of Use</a> | 
+            <a onclick="toggleLegal('contact')">Contact</a>
+            <p style="margin-top:10px;">© 2026 AI Text Cleaner Tool. All rights reserved.</p>
+
+            <div id="privacy" class="modal">
+                <strong>Privacy Policy</strong><br>
+                We respect your privacy. All text pasted into this tool is processed directly in your browser and is never transmitted to or stored on our servers. We use third-party advertising partners (such as Google AdSense or Adsterra) that may use cookies to serve relevant ads based on your visits to this and other websites.
+            </div>
+            <div id="terms" class="modal">
+                <strong>Terms of Use</strong><br>
+                This free online utility is provided "as is" without warranties of any kind. You are free to use it for personal and commercial text formatting purposes.
+            </div>
+            <div id="contact" class="modal">
+                <strong>Contact Us</strong><br>
+                For questions, feedback, or advertising inquiries, please reach out to us at: <strong>altintaslim@gmail.com</strong>
+            </div>
+        </footer>
     </div>
 
     <script>
         const input = document.getElementById('textInput');
         const stats = document.getElementById('stats');
-
         input.addEventListener('input', updateStats);
 
         function updateStats() {
@@ -58,7 +90,7 @@
 
         function removeMarkdown() {
             let text = input.value;
-            text = text.replace(/\*\*/g, '').replace(/\*/g, '').replace(/#+\s?/g, '').replace(/`/g, '');
+            text = text.replace(/\*\*/g, '').replace(/\*/g, '').replace(/#+\s?/g, '').replace(/`/g, '').replace(/^-\s/gm, '• ');
             input.value = text;
             updateStats();
         }
@@ -75,12 +107,25 @@
             fixSpaces();
         }
 
+        function clearText() {
+            input.value = '';
+            updateStats();
+        }
+
         function copyText() {
             input.select();
-            document.execCommand('copy');
+            navigator.clipboard.writeText(input.value);
             const btn = document.getElementById('copyBtn');
             btn.innerText = '✅ Copied!';
             setTimeout(() => { btn.innerText = '📋 Copy Result'; }, 2000);
+        }
+
+        function toggleLegal(id) {
+            const modals = ['privacy', 'terms', 'contact'];
+            modals.forEach(m => {
+                const el = document.getElementById(m);
+                el.style.display = (m === id && el.style.display !== 'block') ? 'block' : 'none';
+            });
         }
     </script>
 </body>
